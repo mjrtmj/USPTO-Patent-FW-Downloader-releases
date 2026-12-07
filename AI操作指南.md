@@ -1,6 +1,6 @@
 # USPTO 審查卷宗下載器 — AI 操作指南（uspto-fw-cli）
 
-版本: v0.5.1
+版本: v0.5.2
 
 本文件是給 **AI 代理**（Claude、ChatGPT、Codex、Copilot…）讀的操作合約。
 使用者只要把這份文件整份交給 AI，AI 就能透過命令列下載美國專利案的
@@ -176,7 +176,7 @@ uspto-fw-cli --json <子命令> [參數]
 | kind | exit | retry | 意思 | 你該做的事 |
 |---|---|---|---|---|
 | `usage` | 2 | `after_fix` | 子命令或參數不對；或 `--out` 路徑含疑似金鑰字串 | 看 `error` 與 `usage` 修正後再試 |
-| `config` | 2 | `never` | 沒有 API key、`config.json` 壞掉，或設定檔／`USPTO_FW_OUTPUT_DIR` 指定的輸出資料夾含疑似金鑰字串 | 停下來請使用者在視窗版「設定」填 key（或設 `USPTO_ODP_API_KEY`）。**不要**猜、產生或索取 key |
+| `config` | 2 | `never` | 沒有 API key、`config.json` 壞掉、設定檔把 API 端點（`base_url`／`download_base`）指到 USPTO 官方以外的主機（只接受 `https://api.uspto.gov/` 開頭；為保護 key，不會連線），或設定檔／`USPTO_FW_OUTPUT_DIR` 指定的輸出資料夾含疑似金鑰字串 | 停下來請使用者在視窗版「設定」填 key（或設 `USPTO_ODP_API_KEY`），或刪掉設定檔裡的端點欄位。**不要**猜、產生或索取 key，也**不要**自己改端點 |
 | `invalid_number` | 2 | `after_fix` | 號碼格式無法辨識 | 修正格式；不確定時先用 `normalize` 確認 |
 | `input_file` | 2 | `after_fix` | batch 清單檔讀不到、不是 UTF-8、或沒有任何有效號碼 | 修正清單檔 |
 | `auth` | 1 | `never` | API key 遭 USPTO 拒絕（錯誤、過期或未啟用） | **立刻停止，絕對不要重試**；batch 會自動中止整批。回報使用者到 account.uspto.gov 確認 key |
