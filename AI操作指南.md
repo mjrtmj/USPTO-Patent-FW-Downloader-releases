@@ -1,6 +1,6 @@
 # USPTO 審查卷宗下載器 — AI 操作指南（uspto-fw-cli）
 
-版本: v0.5.0
+版本: v0.5.1
 
 本文件是給 **AI 代理**（Claude、ChatGPT、Codex、Copilot…）讀的操作合約。
 使用者只要把這份文件整份交給 AI，AI 就能透過命令列下載美國專利案的
@@ -66,7 +66,7 @@ uspto-fw-cli --json <子命令> [參數]
 |---|---|---|---|
 | `--type` | `normalize`／`list`／`download` | `auto` | 強制判型：`auto` / `application` / `patent` / `publication` |
 | `--merge` | `download`／`batch` | 不合併 | 下載後另外合併成一份帶書籤的 `{申請號}_全卷.pdf` |
-| `--out DIR` | `download`／`batch` | 程式資料夾旁的 `output\` | 輸出根目錄；每案在其下建子資料夾。相對路徑以**你執行指令時的目前目錄**為準 |
+| `--out DIR` | `download`／`batch` | 程式資料夾旁的 `output\` | 輸出根目錄；每案在其下建子資料夾。相對路徑以**你執行指令時的目前目錄**為準；另一個磁碟的磁碟相對路徑（如目前在 D 槽時寫 `C:work`，少了 `\`）無法這樣解析，會被拒絕（`kind: usage`），請用完整路徑 |
 | `--config PATH` | `list`／`download`／`batch` | 程式資料夾的 `config.json` | 一般不需要；相對路徑同上；指到不存在的檔 → `kind: config` |
 | `-v`／`--verbose` | `list`／`download`／`batch` | 關 | 詳細記錄（走 stderr） |
 
